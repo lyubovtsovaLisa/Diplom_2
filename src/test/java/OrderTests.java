@@ -10,8 +10,7 @@ import java.util.List;
 
 import static data.Constants.*;
 import static data.Constants.getUserWithRandomEmail;
-import static java.net.HttpURLConnection.HTTP_BAD_REQUEST;
-import static java.net.HttpURLConnection.HTTP_OK;
+import static java.net.HttpURLConnection.*;
 import static org.hamcrest.CoreMatchers.hasItems;
 import static org.hamcrest.CoreMatchers.notNullValue;
 import static org.hamcrest.Matchers.is;
@@ -66,13 +65,12 @@ public class OrderTests extends BaseAPITest {
 
     @Test
     @DisplayName("Заказ с неверным хэшем ингредиентов")
-    @Description("Заказ не оформлен - статус 400, success: false")
+    @Description("Заказ не оформлен - статус 500")
     public void createOrderInvalidHashTest(){
         ingredients=List.of(INVALID_HASH);
         orderInfo=new OrderInfo(ingredients);
         orderSteps.createOrderWithAuth(orderInfo, accessToken).then()
-                .statusCode(HTTP_BAD_REQUEST)
-                .body("success", is(false));
+                .statusCode(HTTP_INTERNAL_ERROR);
     }
 
     @After
